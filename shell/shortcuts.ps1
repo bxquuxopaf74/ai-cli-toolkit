@@ -144,6 +144,35 @@ function agy-switch {
 Set-Alias asw agy-switch -ErrorAction SilentlyContinue
 Set-Alias gsw agy-switch -ErrorAction SilentlyContinue
 
+# 常用目录快捷跳转
+function cdj { Set-Location 'D:\java_project' -ErrorAction SilentlyContinue; if (-not $?) { Set-Location 'D:\' } }
+function cds { Set-Location 'D:\stm-ai-dev-standards' -ErrorAction SilentlyContinue; if (-not $?) { Set-Location 'D:\' } }
+function cdd { Set-Location 'D:\' }
+function cdc { Set-Location $env:USERPROFILE }
+
+# 激活 Hermes Python 虚拟环境
+function henv {
+    $activationScript = 'D:\tools\hermes-env\Scripts\Activate.ps1'
+    if (Test-Path $activationScript) {
+        . $activationScript
+        Write-Host "已激活 Hermes 专属环境 (D:\tools\hermes-env)" -ForegroundColor Green
+        return
+    }
+    $bundledScript = Join-Path $env:USERPROFILE '.hermes\hermes-agent\venv\Scripts\Activate.ps1'
+    if (Test-Path $bundledScript) {
+        . $bundledScript
+        Write-Host "已激活 Hermes 自带虚拟环境 ($bundledScript)" -ForegroundColor Green
+        return
+    }
+    Write-Warning "未找到 Hermes 虚拟环境。"
+}
+
+# 列出 Codex 会话
+function cxl {
+    $script = Join-Path $env:USERPROFILE '.codex\scripts\list_sessions.py'
+    if (Test-Path $script) { python $script @args } else { Write-Warning "未找到 list_sessions.py: $script" }
+}
+
 # ------------------------------------------------------------------------------
 # 3. 各 AI CLI 统一更新与批量升级函数
 # ------------------------------------------------------------------------------

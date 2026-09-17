@@ -70,4 +70,12 @@ EOF
     fi
 fi
 
+# 4. 部署跨端可执行工具到 ~/.local/bin
+mkdir -p "$HOME/.local/bin"
+if [ -f "$TOOLKIT_ROOT/bin/aga" ]; then
+    cp -f "$TOOLKIT_ROOT/bin/aga" "$HOME/.local/bin/aga"
+    chmod +x "$HOME/.local/bin/aga"
+    echo -e "    \033[32m[OK] 已部署 aga 账号管理工具 -> $HOME/.local/bin/aga\033[0m"
+fi
+
 echo -e "\033[32m==> [WSL] 安装配置完成！执行 'source ~/.bash_aliases' 或新开终端即可生效。\033[0m"

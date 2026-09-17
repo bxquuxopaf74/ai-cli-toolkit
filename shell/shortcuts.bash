@@ -182,6 +182,17 @@ alias claude-yolo="claude --dangerously-skip-permissions"
 alias cmy="claude --dangerously-skip-permissions"
 alias hm="hermes"
 alias hmy="hermes --yolo"
+henv() {
+    if [ -f "$HOME/.hermes/hermes-agent/venv/bin/activate" ]; then
+        . "$HOME/.hermes/hermes-agent/venv/bin/activate"
+        echo "已激活 Hermes 虚拟环境 ($HOME/.hermes/hermes-agent/venv)"
+    elif [ -f "/mnt/d/tools/hermes-env/bin/activate" ]; then
+        . "/mnt/d/tools/hermes-env/bin/activate"
+        echo "已激活 Hermes 专属环境 (/mnt/d/tools/hermes-env)"
+    else
+        echo "未找到 Hermes 虚拟环境" >&2
+    fi
+}
 alias gk="grok"
 alias gky="grok --always-approve --permission-mode bypassPermissions"
 alias piy="pi -a"

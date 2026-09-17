@@ -18,11 +18,13 @@ Write-Host "==> [PowerShell] 正在初始化 Windows PowerShell 环境..." -Fore
 # 1. 确保目标目录结构
 $targetShell = Join-Path $TargetDir 'shell'
 $targetBin = Join-Path $TargetDir 'bin'
-New-Item -ItemType Directory -Force -Path $targetShell, $targetBin | Out-Null
+$targetTools = Join-Path $TargetDir 'tools'
+New-Item -ItemType Directory -Force -Path $targetShell, $targetBin, $targetTools | Out-Null
 
-# 2. 同步 shortcuts.ps1 与 bin
+# 2. 同步 shortcuts.ps1 与 bin、tools
 $sourceShortcuts = Join-Path $toolkitRoot 'shell\shortcuts.ps1'
 $sourceBin = Join-Path $toolkitRoot 'bin'
+$sourceTools = Join-Path $toolkitRoot 'tools'
 
 if (Test-Path $sourceShortcuts) {
     Copy-Item -LiteralPath $sourceShortcuts -Destination (Join-Path $targetShell 'shortcuts.ps1') -Force
@@ -34,6 +36,11 @@ if (Test-Path $sourceShortcuts) {
 if (Test-Path $sourceBin) {
     Copy-Item -Path (Join-Path $sourceBin '*') -Destination $targetBin -Recurse -Force
     Write-Host "    [OK] 已部署 bin 跨端启动工具 -> $targetBin" -ForegroundColor Green
+}
+
+if (Test-Path $sourceTools) {
+    Copy-Item -Path (Join-Path $sourceTools '*') -Destination $targetTools -Recurse -Force
+    Write-Host "    [OK] 已部署 tools 核心辅助组件 (如 agy_accounts.py) -> $targetTools" -ForegroundColor Green
 }
 
 # 3. 注入用户级 PATH

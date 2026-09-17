@@ -55,8 +55,10 @@ ai-cli-toolkit/
 │   ├── 01-architecture.md          # 双端架构与跨平台治理设计
 │   ├── 02-installation-guide.md    # 模块化安装、自选与卸载手册
 │   ├── 03-cli-reference.md         # 11 款 AI CLI 清单、快捷命令与升级表
-│   └── 04-cc-switch-and-skills.md  # cc-switch 双端纳管与 Gemini/Agy 技能发现
-├── bin/                            # 跨端通用启动器 (cby, chrome-devtools-mcp 等)
+│   ├── 04-cc-switch-and-skills.md  # cc-switch 双端纳管与 Gemini/Agy 技能发现
+│   └── manuals/                    # 20 本全量指令表、IDE 快捷键与换机手册
+├── bin/                            # 跨端通用启动器 (aga, cby, chrome-devtools-mcp 等)
+├── tools/                          # 核心跨端工具引擎 (如 agy_accounts.py)
 ├── shell/                          # 核心 Shell 快捷命令中心
 │   ├── shortcuts.ps1               # Windows PowerShell 核心快捷命令与更新器
 │   └── shortcuts.bash              # WSL Ubuntu Bash 核心快捷命令与路径转换

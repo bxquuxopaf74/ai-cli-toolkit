@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# ==============================================================================
+# aga - Agy Multi-Account Manager (WSL -> Windows Credential Manager Bridge)
+# ==============================================================================
+set -euo pipefail
+
+AGA_WSL_AGY_SESSIONS="$(pgrep -a -x agy 2>/dev/null || true)"
+export AGA_WSL_AGY_SESSIONS
+
+WIN_USER="${USERPROFILE:-}"
+if [ -z "$WIN_USER" ]; then
+    WIN_USER="$(cmd.exe /c "echo %USERPROFILE%" 2>/dev/null | tr -d '\r\n')"
+fi
+
+TOOL_PATH="${WIN_USER}\\.ai-cli\\tools\\agy_accounts.py"
+
+# 优先探测 Windows python.exe 路径
+WIN_PYTHON="$(which python.exe 2>/dev/null || true)"
+if [ -z "$WIN_PYTHON" ]; then
+    for cand in \
+        "/mnt/c/Users/20636/AppData/Local/Programs/Python/Python314/python.exe" \
+        "/mnt/c/Users/20636/AppData/Local/Programs/Python/Python312/python.exe" \
+        "/mnt/c/Users/20636/AppData/Local/Programs/Python/Python311/python.exe" \
+        "/mnt/c/Windows/py.exe"; do
+        if [ -f "$cand" ]; then
+            WIN_PYTHON="$cand"
+            break
+        fi
+    done
+fi
+
+if [ -n "$WIN_PYTHON" ] && [ -x "$WIN_PYTHON" ]; then
+    exec "$WIN_PYTHON" "$TOOL_PATH" "$@"
+else
+    exec python.exe "$TOOL_PATH" "$@"
+fi

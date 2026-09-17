@@ -60,3 +60,22 @@
 | **Gemini** | `up-gemini` | `update-gemini` | `volta install @google/gemini-cli` |
 | **Playwright**| `up-pw` | `up-playwright`, `update-pw` | 更新 Playwright Test 与 MCP 运行库 |
 | **全部更新**| `up-ai` | `up-all`, `update-all` | **依次批量更新上述所有 CLI 并汇总失败项** |
+
+---
+
+## 4. 全量专用指令表与手册索引 (`docs/manuals/`)
+
+本项目内置了各 AI CLI 工具详尽的使用手册、斜杠命令与操作指南（共 20 本核心手册）：
+
+- **Codex**: [`codex指令表.md`](./manuals/codex指令表.md) - 全量会话指令、审批参数与日常速查
+- **Claude Code**: [`claude指令表.md`](./manuals/claude指令表.md) - 斜杠命令、快捷键与自动化参数
+- **CodeBuddy**: [`codebuddy指令表.md`](./manuals/codebuddy指令表.md) 与 [`CodeBuddy-IDE快捷键与使用手册.md`](./manuals/CodeBuddy-IDE快捷键与使用手册.md) - 多 Agent / Worker 架构与 IDE 快捷键
+- **Hermes**: [`hermes指令表.md`](./manuals/hermes指令表.md) - 长期记忆、人设 SOUL.md 与 TUI/CLI 使用
+- **Pi**: [`pi指令表.md`](./manuals/pi指令表.md) - 思考深度控制、模型切换与项目信任
+- **Grok**: [`grok指令表.md`](./manuals/grok指令表.md) - 启动配置与 YOLO 模式
+- **Gemini / Agy**: [`gemini指令表.md`](./manuals/gemini指令表.md) 与 [`Agy账号管理使用手册.md`](./manuals/Agy账号管理使用手册.md) - 多账号切换工具 `aga` 工作原理与槽位管理
+- **Kimi**: [`kimi指令表.md`](./manuals/kimi指令表.md) - Agent/Shell 双模式与 Plan/AFK 模式
+- **Herdr 与 看门狗**: [`herdr指令表.md`](./manuals/herdr指令表.md)、[`Herdr-Watchdog使用与安装指南.md`](./manuals/Herdr-Watchdog使用与安装指南.md) 及 [`Herdr-Pane名称同步使用手册.md`](./manuals/Herdr-Pane名称同步使用手册.md)
+- **终端增强与路径**: [`wsl指令表.md`](./manuals/wsl指令表.md)、[`WSL-Windows路径互通与快速跳转手册(cdw-wcp).md`](./manuals/WSL-Windows路径互通与快速跳转手册(cdw-wcp).md) 与 [`PowerShell-使用与增强指南.md`](./manuals/PowerShell-使用与增强指南.md)
+- **环境治理与换机**: [`AI本机环境换机手册.md`](./manuals/AI本机环境换机手册.md) 与 [`AI-CLI-快捷命令说明.md`](./manuals/AI-CLI-快捷命令说明.md)
+
