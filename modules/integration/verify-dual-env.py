@@ -62,9 +62,54 @@ def main() -> int:
         wsl_home = None
 
     # --------------------------------------------------------------------------
+    # 0. 检查运行时底座 (Volta / Node.js / uv)
+    # --------------------------------------------------------------------------
+    print(f"{CYAN}--> 0. 检查运行时基础底座 (Volta / Node.js / uv)...{RESET}")
+    volta_cmd = shutil.which("volta")
+    if not volta_cmd and in_wsl:
+        cand_volta = Path.home() / ".volta" / "bin" / "volta"
+        if cand_volta.is_file():
+            volta_cmd = str(cand_volta)
+
+    if volta_cmd:
+        try:
+            v_res = subprocess.run([volta_cmd, "--version"], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=3)
+            v_ver = v_res.stdout.strip() if v_res.returncode == 0 else "unknown"
+            log_ok(f"Volta 包管理器已就绪: v{v_ver} ({volta_cmd})")
+        except Exception:
+            log_ok(f"Volta 可执行文件存在: {volta_cmd}")
+    else:
+        log_err("缺失 Volta 包管理器！(可通过运行 scripts/install 自动安装)")
+        errors += 1
+
+    node_cmd = shutil.which("node")
+    if node_cmd:
+        try:
+            n_res = subprocess.run([node_cmd, "-v"], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=3)
+            n_ver = n_res.stdout.strip() if n_res.returncode == 0 else "unknown"
+            log_ok(f"Node.js 运行时已就绪: {n_ver} ({node_cmd})")
+        except Exception:
+            log_ok(f"Node.js 可执行文件存在: {node_cmd}")
+    else:
+        log_err("缺失 Node.js 运行时！AI CLI (Codex/Claude/CodeBuddy 等) 依赖 Node 环境。(可运行 scripts/install 自动安装)")
+        errors += 1
+
+    uv_cmd = shutil.which("uv")
+    if uv_cmd:
+        try:
+            u_res = subprocess.run([uv_cmd, "--version"], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=3)
+            u_ver = u_res.stdout.strip() if u_res.returncode == 0 else "unknown"
+            log_ok(f"uv Python 加速器已就绪: {u_ver} ({uv_cmd})")
+        except Exception:
+            log_ok(f"uv 工具存在: {uv_cmd}")
+    else:
+        log_warn("未检测到 uv 工具 (用于 Kimi 等 CLI 工具加速)")
+        warnings += 1
+
+    # --------------------------------------------------------------------------
     # 检查 Windows 宿主端环境
     # --------------------------------------------------------------------------
-    print(f"{CYAN}--> 1. 检查 Windows 宿主端环境 ({win_user_home})...{RESET}")
+    print(f"\n{CYAN}--> 1. 检查 Windows 宿主端环境 ({win_user_home})...{RESET}")
     shortcuts_ps1 = win_user_home / ".ai-cli" / "shell" / "shortcuts.ps1"
     ai_cli_bin = win_user_home / ".ai-cli" / "bin"
 
@@ -166,7 +211,7 @@ def main() -> int:
                     warnings += 1
 
                 for sub in symlink_targets:
-                    cmd = f"[ -e '$HOME/{sub}' ] && echo 1 || echo 0"
+                    cmd = f'[ -e "$HOME/{sub}" ] && echo 1 || echo 0'
                     res = subprocess.run(
                         ["wsl.exe", "-e", "bash", "-c", cmd],
                         capture_output=True,

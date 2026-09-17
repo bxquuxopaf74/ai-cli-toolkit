@@ -89,5 +89,5 @@ cd /mnt/d/ai-coding/ai-cli-toolkit
 | :--- | :--- | :--- |
 | **PowerShell 模块** | `~/.ai-cli/shell/shortcuts.ps1`<br>`~/.ai-cli/bin`<br>`Documents/PowerShell/*_profile.ps1` | 自动备份原 Profile 为 `.bak-ai-cli`，追加 `. shortcuts.ps1`，注入用户级 PATH。 |
 | **WSL Bash 模块** | `~/.bash_aliases`<br>`~/.bashrc` | 自动备份 `~/.bash_aliases.bak-ai-cli`，注入对挂载版 `shortcuts.bash` 的引用。 |
-| **CLI 工具集模块** | Volta (`~/.volta`), uv (`~/.local/bin`), npm | 优先使用 Volta 自动拉取或检查 `@openai/codex`, `@anthropic-ai/claude-code` 等。 |
+| **底座与 CLI 工具模块** | Volta (`~/.volta`, `Program Files/Volta`)<br>Node.js LTS (`node@22`)<br>uv (`~/.local/bin`), npm | **自动底座自愈与安装**：执行时自动检测 Volta、Node.js LTS (v22) 与 uv。若未安装则自动下载并安装，并刷新当前 PATH；随后通过 Volta 自动拉取或更新各 AI CLI。 |
 | **cc-switch 模块** | `/home/ubuntu/.codebuddy`<br>`/home/ubuntu/.claude`<br>`/home/ubuntu/.gemini`<br>`/home/ubuntu/.codex/skills` | 建立指向 Windows 宿主对应配置目录的符号链接（Symlink），使技能实现全网一处编辑、到处生效。 |

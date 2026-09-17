@@ -10,9 +10,10 @@
 1. **命令繁琐易中断**：每次启动不同 CLI 都需要记忆冗长的免审核或绕过沙箱参数（如 `--dangerously-bypass-approvals-and-sandbox`、`--dangerously-skip-permissions`）；
 2. **两端环境割裂**：Windows 宿主与 WSL 终端间的路径转换（`wcp`/`cdw`）、代理穿透（`WSLENV`）缺乏统一治理；
 3. **升级版本分散**：十多款 AI CLI 采用不同包管理器（Volta、npm、pip、uv、self-update），难以统一一键批量升级；
-4. **技能分散难维护**：各 CLI 各自为政，没有中心化的技能共享与双端软链接映射。
+4. **技能分散难维护**：各 CLI 各自为政，没有中心化的技能共享与双端软链接映射；
+5. **底座缺失配置难**：初次配置或在新机部署时，缺少 Volta、Node.js LTS 或 uv 常常导致安装阻断。
 
-**AI CLI Toolkit** 彻底解决了上述所有问题，通过模块化自选安装，为开发者提供一个**开箱即用、无缝免审核、双端协同**的 AI CLI 底座。
+**AI CLI Toolkit** 彻底解决了上述所有问题，通过模块化自选安装与**底座依赖自动自愈（自动检测并安装 Volta / Node.js LTS / uv）**，为开发者提供一个**开箱即用、无缝免审核、双端协同**的 AI CLI 底座。
 
 ---
 

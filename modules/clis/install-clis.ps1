@@ -2,7 +2,7 @@
 .SYNOPSIS
     AI CLI Toolkit - 各 AI CLI 工具安装器 (Windows)
 .DESCRIPTION
-    检测并安装/修复本机 AI CLI 工具集（支持 Codex, Claude, CodeBuddy, Grok, Pi, Hermes, Kimi, Agy, Playwright, Herdr）。
+    自动检测底座依赖（Volta、Node.js LTS、uv），若缺失则自动安装，随后批量或指定安装/更新各 AI CLI 工具。
 #>
 [CmdletBinding()]
 param(
@@ -11,19 +11,119 @@ param(
 )
 
 $ErrorActionPreference = 'Continue'
-Write-Host "==> [CLI Install] 开始检查并安装 AI CLI 工具集 (Windows)..." -ForegroundColor Cyan
+Write-Host "==> [CLI Install] 开始检查底层运行时环境与 AI CLI 工具集 (Windows)..." -ForegroundColor Cyan
 
-# 1. 检测核心底座包管理器
+# ------------------------------------------------------------------------------
+# 1. 核心底座依赖自动检测与安装 (Volta + Node.js LTS + uv)
+# ------------------------------------------------------------------------------
+function Ensure-VoltaAndNode {
+    Write-Host "--> [底座检查] 检查 Volta 与 Node.js 运行时..." -ForegroundColor Cyan
+
+    $volta = Get-Command volta -ErrorAction SilentlyContinue
+    if (-not $volta) {
+        $commonVoltaPaths = @(
+            'C:\Program Files\Volta\volta.exe',
+            (Join-Path $env:LOCALAPPDATA 'Volta\bin\volta.exe')
+        )
+        foreach ($p in $commonVoltaPaths) {
+            if (Test-Path $p) {
+                $voltaDir = Split-Path $p -Parent
+                $env:Path = "$voltaDir;$env:Path"
+                $volta = Get-Command volta -ErrorAction SilentlyContinue
+                break
+            }
+        }
+    }
+
+    if (-not $volta) {
+        if ($CheckOnly) {
+            Write-Warning "    [MISSING] 未检测到 Volta。"
+            return
+        }
+        Write-Host "    [!] 未检测到 Volta，正在自动尝试安装 Volta..." -ForegroundColor Yellow
+        $winget = Get-Command winget -ErrorAction SilentlyContinue
+        if ($winget) {
+            Write-Host "    -> 通过 winget 自动安装 Volta.Volta..." -ForegroundColor Gray
+            & winget install Volta.Volta --silent --accept-package-agreements --accept-source-agreements
+        } else {
+            Write-Host "    -> winget 不可用，尝试从 GitHub 下载官方 MSI 安装包..." -ForegroundColor Gray
+            try {
+                $msiUrl = "https://github.com/volta-cli/volta/releases/latest/download/volta-2.0.2-windows-x86_64.msi"
+                $tempMsi = Join-Path $env:TEMP 'volta-installer.msi'
+                [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+                Invoke-WebRequest -Uri $msiUrl -OutFile $tempMsi
+                Start-Process msiexec.exe -ArgumentList "/i `"$tempMsi`" /qn /norestart" -Wait
+                Remove-Item $tempMsi -Force -ErrorAction SilentlyContinue
+            } catch {
+                Write-Warning "Volta 自动下载失败: $_"
+            }
+        }
+
+        # 刷新当前进程 PATH
+        $userPath = [Environment]::GetEnvironmentVariable('Path', 'User')
+        $machinePath = [Environment]::GetEnvironmentVariable('Path', 'Machine')
+        $env:Path = "$userPath;$machinePath;$env:LOCALAPPDATA\Volta\bin;C:\Program Files\Volta;$env:Path"
+        $volta = Get-Command volta -ErrorAction SilentlyContinue
+        if ($volta) {
+            Write-Host "    [OK] Volta 自动安装成功: $($volta.Source)" -ForegroundColor Green
+        } else {
+            Write-Warning "Volta 安装后需重新打开终端。手动安装地址: https://volta.sh"
+            return
+        }
+    } else {
+        $ver = (& volta --version 2>&1 | Select-Object -First 1)
+        Write-Host "    [OK] Volta 已就绪: $($volta.Source) (v$ver)" -ForegroundColor Green
+    }
+
+    # 检查 Node.js 运行时
+    $node = Get-Command node -ErrorAction SilentlyContinue
+    $needNode = $false
+    if (-not $node) {
+        $needNode = $true
+    } else {
+        $managedNode = (& volta which node 2>$null)
+        if (-not $managedNode) {
+            $needNode = $true
+        }
+    }
+
+    if ($needNode) {
+        if ($CheckOnly) {
+            Write-Warning "    [MISSING] 未检测到 Volta 托管的 Node.js 环境。"
+            return
+        }
+        Write-Host "    [!] 正在通过 Volta 自动安装 Node.js LTS (v22)..." -ForegroundColor Yellow
+        & volta install node@22
+        & volta install npm@latest
+        $node = Get-Command node -ErrorAction SilentlyContinue
+        if ($node) {
+            Write-Host "    [OK] Node.js 自动安装就绪: $(& node -v)" -ForegroundColor Green
+        }
+    } else {
+        Write-Host "    [OK] Node.js 运行时已就绪: $(& node -v)" -ForegroundColor Green
+    }
+
+    # 检查 uv
+    $uv = Get-Command uv -ErrorAction SilentlyContinue
+    if (-not $uv -and -not $CheckOnly) {
+        Write-Host "    [!] 未检测到 uv，尝试自动安装..." -ForegroundColor Yellow
+        $winget = Get-Command winget -ErrorAction SilentlyContinue
+        if ($winget) {
+            & winget install astral-sh.uv --silent --accept-package-agreements --accept-source-agreements
+            $env:Path = "$env:USERPROFILE\.local\bin;$env:Path"
+        }
+    }
+}
+
+Ensure-VoltaAndNode
+
+# ------------------------------------------------------------------------------
+# 2. 定义各 CLI 的安装描述清单
+# ------------------------------------------------------------------------------
 $volta = Get-Command volta -ErrorAction SilentlyContinue
 $uv = Get-Command uv -ErrorAction SilentlyContinue
 $npm = Get-Command npm -ErrorAction SilentlyContinue
 
-if (-not $volta) {
-    Write-Warning "[WARN] 未检测到 Volta。推荐使用 Volta 统一管理 Node 与全局 AI CLI 工具。"
-    Write-Host "       Volta 安装方式: winget install Volta.Volta 或访问 https://volta.sh" -ForegroundColor Yellow
-}
-
-# 2. 定义各 CLI 的安装描述清单
 $cliRegistry = @{
     'codex' = @{
         'Name' = 'OpenAI Codex';
