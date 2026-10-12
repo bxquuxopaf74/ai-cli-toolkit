@@ -43,6 +43,19 @@
 ./scripts/install.sh --all
 ```
 
+### 3. 原生 Linux Server 端（非 WSL）
+
+服务器/容器等**原生 Linux** 环境使用 `shell/shortcuts.server.bash`（提供 `up-all` / `update-herdr-integrations` 等更新器，平台判定为原生 Linux）：
+
+```bash
+mkdir -p ~/.ai-cli/shell
+cp shell/shortcuts.server.bash ~/.ai-cli/shell/shortcuts.bash
+```
+
+> **密钥约定**：`shortcuts.server.bash` 不含任何密钥。本机的 `GEMINI_API_KEY` / `DASHSCOPE_API_KEY` / `FEISHU_APP_SECRET`
+> 请放在**未纳入版本管理**的 `~/.ai-cli/secrets.env`（建议 `chmod 600`），脚本会自动 source。
+> 切勿把真实密钥提交到仓库。
+
 ---
 
 ## 🛠️ 项目架构与目录结构
@@ -61,7 +74,8 @@ ai-cli-toolkit/
 ├── tools/                          # 核心跨端工具引擎 (如 agy_accounts.py)
 ├── shell/                          # 核心 Shell 快捷命令中心
 │   ├── shortcuts.ps1               # Windows PowerShell 核心快捷命令与更新器
-│   └── shortcuts.bash              # WSL Ubuntu Bash 核心快捷命令与路径转换
+│   ├── shortcuts.bash              # WSL Ubuntu Bash 核心快捷命令与路径转换
+│   └── shortcuts.server.bash       # 原生 Linux Server Bash 核心快捷命令与 up-all 更新器
 ├── modules/                        # 模块化引擎
 │   ├── powershell/                 # PowerShell Profile 挂载与纯净卸载
 │   ├── wsl/                        # WSL .bash_aliases 挂载与纯净卸载

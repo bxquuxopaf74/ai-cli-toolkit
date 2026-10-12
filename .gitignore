@@ -24,3 +24,8 @@ $RECYCLE.BIN/
 *.old
 *.orig
 migration-backup-*
+
+# Secrets (never commit)
+secrets.env
+.env
+*.secret
