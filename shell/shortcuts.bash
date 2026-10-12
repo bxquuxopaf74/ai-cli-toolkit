@@ -197,6 +197,11 @@ alias gk="grok"
 alias gky="grok --always-approve --permission-mode bypassPermissions"
 alias piy="pi -a"
 
+# GitHub Copilot CLI
+alias cp="copilot"
+alias cpy="copilot --allow-all"
+alias copilot-yolo="copilot --allow-all"
+
 # CodeBuddy CLI 安全包装器（过滤 NODE_OPTIONS 中的 --no-deprecation）
 codebuddy() {
     local clean_node_options
@@ -265,10 +270,11 @@ update-hermes() { powershell.exe -NoProfile -Command ". 'C:\Users\20636\.ai-cli\
 update-kimi() { powershell.exe -NoProfile -Command ". 'C:\Users\20636\.ai-cli\shell\shortcuts.ps1'; update-kimi"; }
 update-herdr() { powershell.exe -NoProfile -Command ". 'C:\Users\20636\.ai-cli\shell\shortcuts.ps1'; update-herdr"; }
 update-gemini() { update_volta_cli '@google/gemini-cli' gemini; }
+update-copilot() { update_volta_cli '@github/copilot' copilot; }
 
 update-ai-clis() {
     local update status=0
-    for update in update-codex update-claude update-codebuddy update-grok update-pi update-hermes update-kimi update-agy update-herdr update-playwright; do
+    for update in update-codex update-claude update-codebuddy update-grok update-pi update-copilot update-hermes update-kimi update-agy update-herdr update-playwright; do
         printf '\n==> %s\n' "$update"
         "$update" || status=1
     done
@@ -319,6 +325,10 @@ alias up-playwright="update-playwright"
 alias update-pw="update-playwright"
 
 alias up-gemini="update-gemini"
+alias up-cp="update-copilot"
+alias up-copilot="update-copilot"
+alias update-cp="update-copilot"
+alias update-copilot="update-copilot"
 alias up-ai="update-ai-clis"
 alias up-all="update-ai-clis"
 alias update-all="update-ai-clis"

@@ -135,6 +135,12 @@ function cby { codebuddy-yolo @args }
 Set-Alias cby codebuddy-yolo -ErrorAction SilentlyContinue
 Set-Alias cbcy codebuddy-yolo -ErrorAction SilentlyContinue
 
+# GitHub Copilot CLI
+function copilot-yolo { & copilot --allow-all @args }
+function cpy { & copilot --allow-all @args }
+Set-Alias cp copilot -ErrorAction SilentlyContinue
+Set-Alias cpy copilot-yolo -ErrorAction SilentlyContinue
+
 # Agy / Gemini 多账号切换
 function agy-switch {
     param([string]$Name)
@@ -268,6 +274,9 @@ function update-hermes {
 function update-gemini {
     Update-VoltaCli -Package '@google/gemini-cli' -Command 'gemini'
 }
+function update-copilot {
+    Update-VoltaCli -Package '@github/copilot' -Command 'copilot'
+}
 
 # 全量一键批量升级
 function update-ai-clis {
@@ -277,6 +286,7 @@ function update-ai-clis {
         'update-codebuddy',
         'update-grok',
         'update-pi',
+        'update-copilot',
         'update-hermes',
         'update-kimi',
         'update-agy',
@@ -336,6 +346,10 @@ Set-Alias up-playwright update-playwright -ErrorAction SilentlyContinue
 Set-Alias update-pw update-playwright -ErrorAction SilentlyContinue
 
 Set-Alias up-gemini update-gemini -ErrorAction SilentlyContinue
+Set-Alias up-cp update-copilot -ErrorAction SilentlyContinue
+Set-Alias up-copilot update-copilot -ErrorAction SilentlyContinue
+Set-Alias update-cp update-copilot -ErrorAction SilentlyContinue
+Set-Alias update-copilot update-copilot -ErrorAction SilentlyContinue
 Set-Alias up-ai update-ai-clis -ErrorAction SilentlyContinue
 Set-Alias up-all update-ai-clis -ErrorAction SilentlyContinue
 Set-Alias update-all update-ai-clis -ErrorAction SilentlyContinue

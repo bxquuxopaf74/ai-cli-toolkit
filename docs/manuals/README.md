@@ -22,7 +22,11 @@
 * **[pi指令表.md](./pi指令表.md)**  
   Pi CLI 启动命令（`pi`/`piy`）、斜杠命令（`/models`/`/theme`/`/share`）、思考深度控制（`--thinking`）、Herdr 集成与日常操作速查。
 
-### 5. Grok CLI
+### 5. GitHub Copilot CLI
+* **[copilot指令表.md](./copilot指令表.md)**  
+  GitHub Copilot CLI 全量指令、多模型与多智能体模式（Fleet）、全自动 YOLO 运行模式（`cpy`）、更新升级与 Herdr 协同调度规范。
+
+### 6. Grok CLI
 * **[grok指令表.md](./grok指令表.md)**  
   Grok CLI 启动命令（`grok`/`gk`/`gky`）、配置说明（`~/.grok/`）、YOLO 模式与日常操作速查。
 
@@ -99,6 +103,7 @@
 | **Grok** | `gk` / `grok` | `gky` | `up-gk` / `up-grok` | - |
 | **Pi** | `pi` | `piy` | `up-pi` | - |
 | **Agy** | `agy` | - | `up-agy` | `aga`, `asw`, `gsw` |
+| **Copilot** | `cp` / `copilot` | `cpy` | `up-cp` / `up-copilot` | `copilot -p` |
 | **Gemini** | `gemini` | `gemini -y` | `up-gemini` | `gemini -p` |
 | **Kimi** | `kimi` | `kimi -y` | `up-km` / `up-kimi` | `kimi -p`, `kimi --afk` |
 | **CodeBuddy** | `cb` / `cbc` / `codebuddy` | `cby` / `cbcy` | `up-cb` / `up-codebuddy` | `codebuddy --serve` |
