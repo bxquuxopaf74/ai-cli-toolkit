@@ -11,13 +11,13 @@ MODULES_DIR="$TOOLKIT_ROOT/modules"
 show_header() {
     clear 2>/dev/null || true
     echo -e "\033[36m============================================================\033[0m"
-    echo -e "\033[36m        AI CLI Toolkit - 环境治理与双端协同安装器 (WSL)      \033[0m"
+    echo -e "\033[36m        AI CLI Toolkit - 环境治理与双端协同安装器 (Linux / WSL)      \033[0m"
     echo -e "\033[90m        (作为 herdr-toolkit 与多 Agent 开发前置底座)        \033[0m"
     echo -e "\033[36m============================================================\033[0m\n"
 }
 
 step_wsl() {
-    bash "$MODULES_DIR/wsl/install-wsl.sh"
+    bash "$MODULES_DIR/wsl/install-wsl.sh" "${INSTALL_OPTIONS[@]}"
 }
 
 step_clis() {
@@ -25,10 +25,16 @@ step_clis() {
 }
 
 step_verify() {
-    python3 "$MODULES_DIR/integration/verify-dual-env.py" || true
+    node "$TOOLKIT_ROOT/tools/ai-cli.mjs" doctor
 }
 
 ARG="${1:-}"
+INSTALL_OPTIONS=("${@:2}")
+if [[ " ${INSTALL_OPTIONS[*]} " == *" --dry-run "* && "$ARG" != '--shortcuts-only' && "$ARG" != '-s' ]]; then
+    echo 'DRY-RUN: no runtime, CLI, shell or integration changes will be made.'
+    node "$TOOLKIT_ROOT/tools/install-shortcuts.mjs" --dry-run
+    exit 0
+fi
 
 case "$ARG" in
     --all|-a)
@@ -58,7 +64,7 @@ case "$ARG" in
         show_header
         echo -e "\033[33m请选择需要执行的安装或配置操作:\033[0m\n"
         echo -e "  [1] 全量安装 (Full Setup，推荐)"
-        echo -e "  [2] 仅配置 WSL 快捷命令与 .bash_aliases"
+        echo -e "  [2] 仅配置 Linux/WSL 快捷命令与 .bash_aliases"
         echo -e "  [3] 仅检查并安装 AI CLI 工具集 (Volta)"
         echo -e "  [4] 仅执行双端环境健康检查 (Verify Only)"
         echo -e "  [0] 退出安装\n"

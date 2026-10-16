@@ -28,7 +28,8 @@ $psProfiles = @(
     (Join-Path $env:USERPROFILE 'Documents\WindowsPowerShell\Microsoft.PowerShell_profile.ps1')
 )
 
-$loaderPattern = '(?m)^.*\.ai-cli[\\/]+shell[\\/]+shortcuts\.ps1.*\r?\n?'
+$loaderLiteral = ". '$TargetDir\shell\shortcuts.ps1' # ai-cli-toolkit"
+$loaderPattern = '(?m)^' + [regex]::Escape($loaderLiteral) + '\r?\n?'
 
 foreach ($profilePath in $psProfiles) {
     if (Test-Path $profilePath) {
@@ -42,3 +43,11 @@ foreach ($profilePath in $psProfiles) {
 }
 
 Write-Host "==> [PowerShell] 卸载完成！环境已恢复初始状态。" -ForegroundColor Green
+
+$toolkitRoot = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
+$previousToolkitHome = $env:AI_CLI_TOOLKIT_HOME
+try {
+    $env:AI_CLI_TOOLKIT_HOME = $TargetDir
+    & node (Join-Path $toolkitRoot 'tools\install-shortcuts.mjs') --uninstall
+    if ($LASTEXITCODE -ne 0) { throw 'Some modified toolkit files were retained.' }
+} finally { $env:AI_CLI_TOOLKIT_HOME = $previousToolkitHome }

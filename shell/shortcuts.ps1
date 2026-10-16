@@ -138,7 +138,7 @@ Set-Alias cbcy codebuddy-yolo -ErrorAction SilentlyContinue
 # GitHub Copilot CLI
 function copilot-yolo { & copilot --allow-all @args }
 function cpy { & copilot --allow-all @args }
-Set-Alias cp copilot -ErrorAction SilentlyContinue
+function cpl { & copilot @args }
 Set-Alias cpy copilot-yolo -ErrorAction SilentlyContinue
 
 # Agy / Gemini 多账号切换
@@ -384,3 +384,9 @@ function agy {
         $Host.UI.RawUI.WindowTitle = $dirAfter
     }
 }
+
+$aiCliShellRoot = $PSScriptRoot
+$legacyShortcuts = Join-Path $aiCliShellRoot 'shortcuts.legacy.ps1'
+if (Test-Path $legacyShortcuts) { . $legacyShortcuts }
+$managedShortcuts = Join-Path $aiCliShellRoot 'managed.ps1'
+if (Test-Path $managedShortcuts) { . $managedShortcuts }

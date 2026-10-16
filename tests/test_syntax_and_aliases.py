@@ -6,6 +6,7 @@
 from __future__ import annotations
 
 import os
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -21,7 +22,7 @@ def test_shortcuts_files_exist():
 def test_bash_syntax():
     bash_file = SHELL_DIR / "shortcuts.bash"
     res = subprocess.run(
-        ["wsl.exe", "-e", "bash", "-n", f"/mnt/d/ai-coding/ai-cli-toolkit/shell/shortcuts.bash"],
+        [shutil.which("bash") or "bash", "-n", str(bash_file)],
         capture_output=True,
         text=True,
     )

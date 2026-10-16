@@ -21,27 +21,15 @@ $targetBin = Join-Path $TargetDir 'bin'
 $targetTools = Join-Path $TargetDir 'tools'
 New-Item -ItemType Directory -Force -Path $targetShell, $targetBin, $targetTools | Out-Null
 
-# 2. 同步 shortcuts.ps1 与 bin、tools
-$sourceShortcuts = Join-Path $toolkitRoot 'shell\shortcuts.ps1'
-$sourceBin = Join-Path $toolkitRoot 'bin'
-$sourceTools = Join-Path $toolkitRoot 'tools'
+# 2. Deploy managed shortcuts first, preserving local legacy content.
+$previousToolkitHome = $env:AI_CLI_TOOLKIT_HOME
+try {
+    $env:AI_CLI_TOOLKIT_HOME = $TargetDir
+    & node (Join-Path $toolkitRoot "tools\install-shortcuts.mjs")
+} finally { $env:AI_CLI_TOOLKIT_HOME = $previousToolkitHome }
+if ($LASTEXITCODE -ne 0) { throw "Managed shortcuts installation failed." }
 
-if (Test-Path $sourceShortcuts) {
-    Copy-Item -LiteralPath $sourceShortcuts -Destination (Join-Path $targetShell 'shortcuts.ps1') -Force
-    Write-Host "    [OK] 已部署 shortcuts.ps1 -> $targetShell" -ForegroundColor Green
-} else {
-    throw "Source shortcuts.ps1 not found at $sourceShortcuts"
-}
-
-if (Test-Path $sourceBin) {
-    Copy-Item -Path (Join-Path $sourceBin '*') -Destination $targetBin -Recurse -Force
-    Write-Host "    [OK] 已部署 bin 跨端启动工具 -> $targetBin" -ForegroundColor Green
-}
-
-if (Test-Path $sourceTools) {
-    Copy-Item -Path (Join-Path $sourceTools '*') -Destination $targetTools -Recurse -Force
-    Write-Host "    [OK] 已部署 tools 核心辅助组件 (如 agy_accounts.py) -> $targetTools" -ForegroundColor Green
-}
+# Auxiliary bin/tools files are also deployed by the ownership-aware installer.
 
 # 3. 注入用户级 PATH
 $userPath = [Environment]::GetEnvironmentVariable('Path', 'User')
@@ -60,8 +48,9 @@ $psProfiles = @(
     (Join-Path $env:USERPROFILE 'Documents\WindowsPowerShell\Microsoft.PowerShell_profile.ps1')
 )
 
-$psLoader = ". '$targetShell\shortcuts.ps1'`r`n"
-$loaderPattern = '(?m)^.*\.ai-cli[\\/]+shell[\\/]+shortcuts\.ps1.*\r?\n?'
+$psLoader = ". '$targetShell\shortcuts.ps1' # ai-cli-toolkit`r`n"
+$loaderLiteral = ". '$targetShell\shortcuts.ps1'"
+$loaderPattern = '(?m)^' + [regex]::Escape($loaderLiteral) + '(?: # ai-cli-toolkit)?\r?\n?'
 
 foreach ($profilePath in $psProfiles) {
     $profileDir = Split-Path $profilePath -Parent

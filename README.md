@@ -1,6 +1,22 @@
 # AI CLI Toolkit (AI CLI 环境治理与双端协同套件)
 
+首次安装、其他电脑更新、Linux/WSL 与 Windows 操作步骤见 [安装与更新教程](docs/install-update.md)。本次统一管理功能在 `develop` 分支。
+
 > **定位说明**：本项目是多 Agent 编排终端 [`herdr-toolkit`](file:///D:/ai-coding/herdr-toolkit) 的**官方前置环境（Prerequisite Environment）**与多 CLI 治理套件。
+
+## 统一管理（新增）
+
+```bash
+ai-cli status                   # 本地版本、路径、来源、增强状态
+ai-cli doctor                   # PATH 遮蔽与配置诊断
+ai-cli check                    # 只读查询稳定渠道更新
+ai-cli update all --dry-run      # 预览已安装 CLI 的更新命令
+ai-cli enhance status           # 查看增强器
+```
+
+`cpy` 是 Copilot 全授权启动，`cpl` 不额外添加权限参数；`cp` 恢复系统复制命令。
+Linux/WSL 安装管理工具：`bash scripts/install.sh --shortcuts-only`，可追加 `--dry-run`。
+本命令不会升级 CLI 本体。详细说明见 [统一管理手册](docs/05-cli-management.md)。
 
 ---
 
@@ -45,11 +61,12 @@
 
 ### 3. 原生 Linux Server 端（非 WSL）
 
-服务器/容器等**原生 Linux** 环境使用 `shell/shortcuts.server.bash`（提供 `up-all` / `update-herdr-integrations` 等更新器，平台判定为原生 Linux）：
+服务器/容器等**原生 Linux** 环境由安装器自动选择 `shell/shortcuts.server.bash`，同时部署管理器、托管快捷命令和个人配置加载入口：
 
 ```bash
-mkdir -p ~/.ai-cli/shell
-cp shell/shortcuts.server.bash ~/.ai-cli/shell/shortcuts.bash
+bash scripts/install.sh --shortcuts-only
+source ~/.bash_aliases
+ai-cli status
 ```
 
 > **密钥约定**：`shortcuts.server.bash` 不含任何密钥。本机的 `GEMINI_API_KEY` / `DASHSCOPE_API_KEY` / `FEISHU_APP_SECRET`

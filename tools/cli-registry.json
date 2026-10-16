@@ -1,0 +1,16 @@
+[
+  {"id":"codex","command":"codex","package":"@openai/codex","aliases":["cx"],"enhancer":true},
+  {"id":"claude","command":"claude","package":"@anthropic-ai/claude-code","aliases":["cc"],"enhancer":true},
+  {"id":"codebuddy","command":"codebuddy","package":"@tencent-ai/codebuddy-code","aliases":["cb","cbc"],"enhancer":true},
+  {"id":"copilot","command":"copilot","package":"@github/copilot","aliases":["cp","cpl","cpy"],"enhancer":true},
+  {"id":"gemini","command":"gemini","package":"@google/gemini-cli","aliases":[],"enhancer":true},
+  {"id":"pi","command":"pi","package":"@earendil-works/pi-coding-agent","aliases":[],"enhancer":true},
+  {"id":"grok","command":"grok","package":"@xai-official/grok","major":1,"aliases":["gk"]},
+  {"id":"kimi","command":"kimi","pythonPackage":"kimi-cli","aliases":["km"],"note":"旧 kimi-cli 已停止维护；迁移 Kimi Code CLI 需单独执行。"},
+  {"id":"hermes","command":"hermes","pythonPackage":"hermes-agent","aliases":["hm"]},
+  {"id":"agy","command":"agy","selfUpdate":true,"aliases":["antigravity"],"enhancer":true},
+  {"id":"herdr","command":"herdr","selfUpdate":true,"aliases":["hdr"]},
+  {"id":"playwright","command":"playwright","package":"@playwright/test","aliases":["pw"]},
+  {"id":"playwright-mcp","command":"playwright-mcp","package":"@playwright/mcp","aliases":[]},
+  {"id":"coze","command":"coze","aliases":[],"note":"仅识别版本和路径；此工具暂不管理其安装或升级。"}
+]

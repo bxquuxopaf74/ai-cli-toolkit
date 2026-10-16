@@ -125,6 +125,12 @@ $uv = Get-Command uv -ErrorAction SilentlyContinue
 $npm = Get-Command npm -ErrorAction SilentlyContinue
 
 $cliRegistry = @{
+    'copilot' = @{
+        'Name' = 'GitHub Copilot CLI';
+        'Package' = '@github/copilot';
+        'Type' = 'volta';
+        'Command' = 'copilot'
+    };
     'codex' = @{
         'Name' = 'OpenAI Codex';
         'Package' = '@openai/codex';

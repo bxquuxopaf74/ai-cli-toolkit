@@ -84,7 +84,7 @@ alias gky="grok --always-approve --permission-mode bypassPermissions"
 alias piy="pi -a"
 
 # GitHub Copilot CLI
-alias cp="copilot"
+alias cpl="copilot"
 alias cpy="copilot --allow-all"
 alias copilot-yolo="copilot --allow-all"
 
@@ -372,3 +372,8 @@ alias update-all="update-ai-clis"
 
 alias cc-sync="/home/ubuntu/.cc-switch/tools/cc_sync_pull.sh"
 alias cc-pull="/home/ubuntu/.cc-switch/tools/cc_sync_pull.sh"
+
+# Local legacy environment is retained during the first managed installation.
+_ai_cli_shell_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+[ ! -f "$_ai_cli_shell_dir/shortcuts.legacy.bash" ] || . "$_ai_cli_shell_dir/shortcuts.legacy.bash"
+[ ! -f "$_ai_cli_shell_dir/managed.bash" ] || . "$_ai_cli_shell_dir/managed.bash"

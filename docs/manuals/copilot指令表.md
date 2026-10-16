@@ -11,7 +11,7 @@
 | 命令 | 示例 | 说明 |
 | :--- | :--- | :--- |
 | **`copilot`** | `copilot` | 默认启动交互式会话（底层 wrapper 自动追加 `--allow-all` 全授权） |
-| **`cpy`** | `cpy` | **极速免审启动**（快捷别名，显式带 `--allow-all` 启动） |
+| **`cpy`** | `cpy` | **极速免审启动**（快捷命令，显式带 `--allow-all` 启动） |
 | **`copilot -i "<prompt>"`** | `copilot -i "分析当前工程架构"` | 启动交互会话并自动执行初始 Prompt |
 | **`copilot -p "<prompt>"`** | `copilot -p "检查代码规范" --allow-all` | **非交互模式**：执行单次任务并打印结果后自动退出（适合脚本化） |
 | **`copilot -s -p "<prompt>"`** | `copilot -s -p "提取版本号"` | **静默模式**：只输出模型文本内容，隐藏耗时与 Token 等统计信息 |
@@ -56,7 +56,7 @@
 ### 1. 快捷别名对照表
 | 快捷命令 | 对应完整命令 | 说明 |
 | :--- | :--- | :--- |
-| **`cp`** | `copilot` | 简写启动 Copilot（底层 wrapper 自动补齐免审入参） |
+| **`cpl`** | `copilot` | 简写启动 Copilot（底层 wrapper 自动补齐免审入参） |
 | **`cpy`** | `copilot --allow-all` | **标准 YOLO 免审启动**（符合 Herdr 调度规范） |
 | **`copilot-yolo`** | `copilot --allow-all` | 完整语义别名 |
 | **`up-cp`** / **`up-copilot`** | `update-copilot` | **独立快捷升级**：自动调用 Volta 更新 `@github/copilot` 并输出版本 |
@@ -107,3 +107,9 @@ herdr-watch --coordinator "$HERDR_PANE_ID" --worker "copilot1" --mode status --d
    - 默认 autopilot 最多连续执行 5 轮，若任务较长可通过 `--max-autopilot-continues 15` 调大连续推进轮次。
 3. **输出导出与分享**：
    - 可在非交互模式下增加 `--share ./session.md` 直接将执行全记录落盘为 Markdown 总结文件。
+
+## 统一管理入口（2026-10 更新）
+
+`cp` 现在保留为系统复制命令；使用 `cpl` 或 `cpy` 启动 Copilot。
+`ai-cli status` 显示实际版本、路径与增强状态；`ai-cli doctor` 检测旧版本遮蔽。
+原生 footer 支持模型/推理、目录、分支、context、agent 和权限状态；通过 Enhancer 安装 Copilot adapter。

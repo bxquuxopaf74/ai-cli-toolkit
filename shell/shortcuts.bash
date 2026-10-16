@@ -198,7 +198,7 @@ alias gky="grok --always-approve --permission-mode bypassPermissions"
 alias piy="pi -a"
 
 # GitHub Copilot CLI
-alias cp="copilot"
+alias cpl="copilot"
 alias cpy="copilot --allow-all"
 alias copilot-yolo="copilot --allow-all"
 
@@ -362,3 +362,8 @@ agy() {
     set_terminal_title_to_cwd
     return "$exit_code"
 }
+
+# Local legacy environment is retained during the first managed installation.
+_ai_cli_shell_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+[ ! -f "$_ai_cli_shell_dir/shortcuts.legacy.bash" ] || . "$_ai_cli_shell_dir/shortcuts.legacy.bash"
+[ ! -f "$_ai_cli_shell_dir/managed.bash" ] || . "$_ai_cli_shell_dir/managed.bash"

@@ -2,7 +2,7 @@
 
 ## 1. 核心 AI CLI 清单
 
-本项目统一纳管以下 11 款主流 AI CLI 与多 Agent 编排工具：
+本项目统一纳管以下工具主流 AI CLI 与多 Agent 编排工具：
 
 | 工具名称 | 对应命令 | 底层包管理器 / 安装源 | 免审核授权参数 |
 | :--- | :--- | :--- | :--- |
@@ -14,6 +14,7 @@
 | **Pi Coding Agent** | `pi` | Volta / `@earendil-works/pi-coding-agent` | `-a` |
 | **Kimi CLI** | `kimi` | uv tool / `kimi-cli` | 自动执行 |
 | **Google Agy** | `agy` | Native Go / Binary | `--yolo` |
+| **GitHub Copilot CLI** | `copilot` | Volta / `@github/copilot` 或原生安装 | `--allow-all` |
 | **Google Gemini CLI** | `gemini` | Volta / `@google/gemini-cli` | `-y --skip-trust` |
 | **Playwright MCP** | `playwright-mcp` | Volta / `@playwright/mcp` | N/A |
 | **Herdr** | `herdr` | Native Rust Binary | N/A |
@@ -79,3 +80,9 @@
 - **终端增强与路径**: [`wsl指令表.md`](./manuals/wsl指令表.md)、[`WSL-Windows路径互通与快速跳转手册(cdw-wcp).md`](./manuals/WSL-Windows路径互通与快速跳转手册(cdw-wcp).md) 与 [`PowerShell-使用与增强指南.md`](./manuals/PowerShell-使用与增强指南.md)
 - **环境治理与换机**: [`AI本机环境换机手册.md`](./manuals/AI本机环境换机手册.md) 与 [`AI-CLI-快捷命令说明.md`](./manuals/AI-CLI-快捷命令说明.md)
 
+
+## 统一状态与诊断
+
+`ai-cli status` 显示实际启动版本和托管版本；`ai-cli doctor` 检测多版本遮蔽。
+`ai-cli check` 查询更新；`ai-cli update <名称|all> --dry-run` 预览更新。
+支持 `--json`，查询超时或离线时明确显示未知。`cpl` / `cpy` 启动 Copilot，`cp` 保留复制用途。

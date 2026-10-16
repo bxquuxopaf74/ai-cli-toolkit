@@ -37,6 +37,8 @@ def is_running_in_wsl() -> bool:
 
 
 def main() -> int:
+    if os.name != "nt" and not is_running_in_wsl():
+        return subprocess.run(["node", str(Path(__file__).resolve().parents[2] / "tools" / "ai-cli.mjs"), "doctor"]).returncode
     in_wsl = is_running_in_wsl()
     env_name = "WSL 内部" if in_wsl else "Windows 宿主"
 

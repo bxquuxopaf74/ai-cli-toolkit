@@ -66,6 +66,7 @@ VOLTA_PKGS=(
     "@tencent-ai/codebuddy-code:codebuddy"
     "@earendil-works/pi-coding-agent:pi"
     "@google/gemini-cli:gemini"
+    "@github/copilot:copilot"
     "@playwright/test:playwright"
     "@playwright/mcp:playwright-mcp"
 )

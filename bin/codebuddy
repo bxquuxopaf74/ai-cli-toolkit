@@ -1,0 +1,8 @@
+#!/bin/sh
+# Use the managed CLI without changing Node's runtime resolution or permissions.
+executable="${VOLTA_HOME:-$HOME/.volta}/bin/codebuddy"
+if [ ! -x "$executable" ]; then
+    echo 'Managed CodeBuddy not found. Check Volta or run ai-cli doctor.' >&2
+    exit 127
+fi
+exec "$executable" "$@"
