@@ -359,6 +359,23 @@ alias up-dafeiyu="update-dafeiyu"
 alias up-dfy="update-dafeiyu"
 alias update-dafeiyu="update-dafeiyu"
 
+# DSH WebUI 服务快捷管理
+dsh-url() {
+    local url
+    url="$(journalctl -u dsh-web -n 100 --no-pager 2>/dev/null | grep -oP 'http://\S+\?token=\S+' | tail -n 1)"
+    if [ -n "$url" ]; then
+        echo "DeepSeek Harness WebUI 访问链接:"
+        echo "$url"
+    else
+        echo "未在日志中匹配到 token 链接，请查看状态: sudo systemctl status dsh-web" >&2
+    fi
+}
+alias dsh-link="dsh-url"
+alias dsh-status="sudo systemctl status dsh-web"
+alias dsh-restart="sudo systemctl restart dsh-web"
+alias dsh-stop="sudo systemctl stop dsh-web"
+alias dsh-log="journalctl -u dsh-web -n 50 -f"
+
 update-pnpm() { update_volta_cli 'pnpm' pnpm; }
 alias up-pnpm="update-pnpm"
 
