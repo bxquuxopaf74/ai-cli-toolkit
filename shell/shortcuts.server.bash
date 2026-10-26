@@ -144,6 +144,18 @@ update-gemini() { update_volta_cli '@google/gemini-cli' gemini; }
 update-copilot() { update_volta_cli '@github/copilot' copilot; }
 update-hermes() { uv tool upgrade hermes-agent; }
 update-kimi() { uv tool upgrade kimi-cli; }
+update-dsh() {
+    update_volta_cli '@deepseek-ai/dsh' dsh || return $?
+    update-dafeiyu || return $?
+}
+update-dafeiyu() {
+    if ! command -v dsh >/dev/null 2>&1; then
+        echo "dsh is not available." >&2
+        return 1
+    fi
+    printf 'Updating dsh-dafeiyu plugin...\n'
+    dsh plugin --profile web update dsh-dafeiyu
+}
 update-agy() {
     if [ ! -x /usr/local/bin/antigravity ]; then
         echo "antigravity is not installed at /usr/local/bin/antigravity" >&2
@@ -265,6 +277,7 @@ update-ai-clis() {
         update-gemini
         update-copilot
         update-agy
+        update-dsh
         update-cc-switch
         update-herdr
     )
@@ -339,6 +352,12 @@ alias up-agy="update-agy"
 alias update-agy="update-agy"
 alias up-antigravity="update-agy"
 alias update-antigravity="update-agy"
+
+alias up-dsh="update-dsh"
+alias update-dsh="update-dsh"
+alias up-dafeiyu="update-dafeiyu"
+alias up-dfy="update-dafeiyu"
+alias update-dafeiyu="update-dafeiyu"
 
 update-pnpm() { update_volta_cli 'pnpm' pnpm; }
 alias up-pnpm="update-pnpm"

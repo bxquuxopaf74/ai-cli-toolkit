@@ -277,6 +277,15 @@ function update-gemini {
 function update-copilot {
     Update-VoltaCli -Package '@github/copilot' -Command 'copilot'
 }
+function update-dsh {
+    Update-VoltaCli -Package '@deepseek-ai/dsh' -Command 'dsh'
+    update-dafeiyu
+}
+function update-dafeiyu {
+    $dsh = Get-Command dsh -ErrorAction SilentlyContinue
+    if (-not $dsh) { throw 'dsh is not installed.' }
+    & $dsh plugin --profile web update dsh-dafeiyu
+}
 
 # 全量一键批量升级
 function update-ai-clis {
@@ -290,6 +299,7 @@ function update-ai-clis {
         'update-hermes',
         'update-kimi',
         'update-agy',
+        'update-dsh',
         'update-herdr',
         'update-playwright'
     )
@@ -350,6 +360,13 @@ Set-Alias up-cp update-copilot -ErrorAction SilentlyContinue
 Set-Alias up-copilot update-copilot -ErrorAction SilentlyContinue
 Set-Alias update-cp update-copilot -ErrorAction SilentlyContinue
 Set-Alias update-copilot update-copilot -ErrorAction SilentlyContinue
+
+Set-Alias up-dsh update-dsh -ErrorAction SilentlyContinue
+Set-Alias update-dsh update-dsh -ErrorAction SilentlyContinue
+Set-Alias up-dafeiyu update-dafeiyu -ErrorAction SilentlyContinue
+Set-Alias up-dfy update-dafeiyu -ErrorAction SilentlyContinue
+Set-Alias update-dafeiyu update-dafeiyu -ErrorAction SilentlyContinue
+
 Set-Alias up-ai update-ai-clis -ErrorAction SilentlyContinue
 Set-Alias up-all update-ai-clis -ErrorAction SilentlyContinue
 Set-Alias update-all update-ai-clis -ErrorAction SilentlyContinue

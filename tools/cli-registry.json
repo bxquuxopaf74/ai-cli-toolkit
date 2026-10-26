@@ -12,5 +12,6 @@
   {"id":"herdr","command":"herdr","selfUpdate":true,"aliases":["hdr"]},
   {"id":"playwright","command":"playwright","package":"@playwright/test","aliases":["pw"]},
   {"id":"playwright-mcp","command":"playwright-mcp","package":"@playwright/mcp","aliases":[]},
+  {"id":"dsh","command":"dsh","package":"@deepseek-ai/dsh","aliases":["deepseek-harness"]},
   {"id":"coze","command":"coze","aliases":[],"note":"仅识别版本和路径；此工具暂不管理其安装或升级。"}
 ]

@@ -46,6 +46,7 @@ def test_bash_required_aliases():
         "up-cb",
         "up-agy",
         "up-hdr",
+        "up-dsh",
     ]
     for kw in required_keywords:
         assert kw in bash_content, f"Keyword '{kw}' must be present in shortcuts.bash"
@@ -61,6 +62,7 @@ def test_ps1_required_definitions():
         "function update-ai-clis",
         "Set-Alias up-cx",
         "Set-Alias up-cc",
+        "Set-Alias up-dsh",
         "Set-Alias up-ai",
     ]
     for kw in required_keywords:

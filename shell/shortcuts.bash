@@ -271,10 +271,22 @@ update-kimi() { powershell.exe -NoProfile -Command ". 'C:\Users\20636\.ai-cli\sh
 update-herdr() { powershell.exe -NoProfile -Command ". 'C:\Users\20636\.ai-cli\shell\shortcuts.ps1'; update-herdr"; }
 update-gemini() { update_volta_cli '@google/gemini-cli' gemini; }
 update-copilot() { update_volta_cli '@github/copilot' copilot; }
+update-dsh() {
+    update_volta_cli '@deepseek-ai/dsh' dsh || return $?
+    update-dafeiyu || return $?
+}
+update-dafeiyu() {
+    if ! command -v dsh >/dev/null 2>&1; then
+        echo "dsh is not available." >&2
+        return 1
+    fi
+    printf 'Updating dsh-dafeiyu plugin...\n'
+    dsh plugin --profile web update dsh-dafeiyu
+}
 
 update-ai-clis() {
     local update status=0
-    for update in update-codex update-claude update-codebuddy update-grok update-pi update-copilot update-hermes update-kimi update-agy update-herdr update-playwright; do
+    for update in update-codex update-claude update-codebuddy update-grok update-pi update-copilot update-hermes update-kimi update-agy update-dsh update-herdr update-playwright; do
         printf '\n==> %s\n' "$update"
         "$update" || status=1
     done
@@ -329,6 +341,13 @@ alias up-cp="update-copilot"
 alias up-copilot="update-copilot"
 alias update-cp="update-copilot"
 alias update-copilot="update-copilot"
+
+alias up-dsh="update-dsh"
+alias update-dsh="update-dsh"
+alias up-dafeiyu="update-dafeiyu"
+alias up-dfy="update-dafeiyu"
+alias update-dafeiyu="update-dafeiyu"
+
 alias up-ai="update-ai-clis"
 alias up-all="update-ai-clis"
 alias update-all="update-ai-clis"
