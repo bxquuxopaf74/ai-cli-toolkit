@@ -361,13 +361,18 @@ alias update-dafeiyu="update-dafeiyu"
 
 # DSH WebUI 服务快捷管理
 dsh-url() {
-    local url
-    url="$(journalctl -u dsh-web -n 100 --no-pager 2>/dev/null | grep -oP 'http://\S+\?token=\S+' | tail -n 1)"
-    if [ -n "$url" ]; then
+    local token
+    token="$(journalctl -u dsh-web -n 60 --no-pager 2>/dev/null | grep -oP 'Token:\s*\K\S+' | tail -n 1)"
+    if [ -z "$token" ]; then
+        token="$(journalctl -u dsh-web -n 60 --no-pager 2>/dev/null | grep -oP '\?token=\K[a-zA-Z0-9_-]+' | tail -n 1)"
+    fi
+    if [ -n "$token" ]; then
         echo "DeepSeek Harness WebUI 访问链接:"
-        echo "$url"
+        echo "  • 局域网:       http://192.168.2.96:3080/?token=$token"
+        echo "  • Tailscale:    http://100.122.84.38:3080/?token=$token"
+        echo "  • 本机回环:     http://127.0.0.1:3080/?token=$token"
     else
-        echo "未在日志中匹配到 token 链接，请查看状态: sudo systemctl status dsh-web" >&2
+        echo "未在日志中匹配到 token，请查看服务状态: sudo systemctl status dsh-web" >&2
     fi
 }
 alias dsh-link="dsh-url"
